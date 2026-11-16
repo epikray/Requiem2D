@@ -55,7 +55,6 @@ func _set_up_battle(caller: FieldChar, subject: FieldChar) -> void:
 		player_team.append(caller_schar)
 		enemy_team.append(subject_schar)
 	
-	
 	begin_battle.emit(player_team, enemy_team)
 	pass
 
