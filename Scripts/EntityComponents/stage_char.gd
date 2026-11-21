@@ -21,7 +21,7 @@ func _ready() -> void:
 	if controller is SCharController_P:
 		Global.hud.state.focusedPlayer = self
 	
-	data = Global.charDataServer.request(dataRes, entityName, self)
+	#data = Global.charDataServer.request(dataRes, entityName, self)
 	controller.cDefaultAction.connect(_handleCommand_DefaultAction)
 	controller.cSpecialAction.connect(_handleCommand_SpecialAction)
 	controller.cNavTarget.connect(_handleCommand_NavTarget)
@@ -29,9 +29,20 @@ func _ready() -> void:
 	controller.cTryFlee.connect(_handleCommand_TryFlee)
 	
 	for ablKey in data.def_actions:
+		# Data is instanced by CharDataServer. Then we take ownership of the abilities, add_child().
+		# Then once we leave the tree because fighting is done we destroy the ability. Resultinging
+		# in def_actions having holding a reference to our freed ability.
 		# Orphaned nodes added to this node 
 		add_child(data.def_actions[ablKey]) 
 	pass # Replace with function body.
+
+func _enter_tree() -> void:
+	data = Global.charDataServer.request(dataRes, entityName, self)
+	pass
+
+func _exit_tree() -> void:
+	Global.charDataServer.release(entityName, self)
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -56,6 +67,7 @@ func _handleCommand_DefaultAction(num: int) -> void:
 	print(name, " Doing default action ", num)
 	
 	if (data.def_actions.has(num)):
+		## TODO: BUG HERE! Leaving and returning to a fight turns this into a freed ref.
 		data.def_actions[num].execute(self)
 		print(name, " Doing default ability ", num)
 	else :

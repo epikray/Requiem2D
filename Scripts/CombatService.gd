@@ -10,10 +10,15 @@ extends Node
 ## 1. Instanciate Character nodes
 ## 2. Transition animations between field and stage.
 
-class combatInstance:
-	var players : Array[Node2D]
-	var enemies : Array[Node2D]
-	var phase
+class CombatInstance:
+	enum PHASE {}
+	var caller : FieldChar
+	var subject : FieldChar
+	var players : Array[StageChar]
+	var enemies : Array[StageChar]
+	var phase : PHASE
+
+signal newCombatInstance(CombatInstance)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -21,6 +26,23 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	pass
+
+func requestCombat(caller: FieldChar, subject: FieldChar) -> void: 
+	# If we can make character parties exist in Entity list this will be very cool and clean
+	var ci : CombatInstance = CombatInstance.new()
+	ci.caller = caller
+	ci.subject = subject
+	# Who is the player? Whoever has a PC_Controller
+	if caller.controller is FCharController_P:
+		ci.players = caller.get_party()
+		ci.enemies = subject.get_party()
+	else:
+		ci.enemies = caller.get_party()
+		ci.players = subject.get_party()
+		
+	newCombatInstance.emit(ci)
+	# incase this can fail we should return bool 
 	pass
 
 func placeInCombatInstance() -> void: 

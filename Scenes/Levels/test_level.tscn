@@ -1,21 +1,54 @@
 [gd_scene format=3 uid="uid://dpx3j23psfaml"]
 
 [ext_resource type="Script" uid="uid://d0an8wwudits2" path="res://Scripts/level.gd" id="1_db73o"]
-[ext_resource type="PackedScene" uid="uid://1lecpiegyrff" path="res://Scenes/Levels/Fields/test_field.tscn" id="2_3158n"]
+[ext_resource type="PackedScene" uid="uid://bytjkwqswwl50" path="res://Scenes/Entities/Field/Player/Test_Hero/test_hero_f.tscn" id="2_k8g1k"]
+[ext_resource type="PackedScene" uid="uid://dotubx5ytddyi" path="res://Scenes/Levels/Fields/test_terrain.tscn" id="2_x4x4f"]
 [ext_resource type="PackedScene" uid="uid://dub5mnj24ap5w" path="res://Scenes/Levels/Stages/test_stage.tscn" id="3_ub4j8"]
+[ext_resource type="PackedScene" uid="uid://demtldlqpbfdw" path="res://Scenes/Entities/Field/Enemies/test_enemy_f.tscn" id="3_x4x4f"]
+[ext_resource type="Texture2D" uid="uid://c12xh4eedrsfb" path="res://icon.svg" id="4_db73o"]
+[ext_resource type="Script" uid="uid://bm1c250d30gwc" path="res://Scripts/Util/camera_controller.gd" id="6_l7ek2"]
 
-[node name="TestLevel" type="Node2D" unique_id=1039029478 node_paths=PackedStringArray("field", "stage")]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x4x4f"]
+rough = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vu3ll"]
+size = Vector2(20.5, 20)
+
+[node name="TestLevel" type="Node2D" unique_id=1039029478 node_paths=PackedStringArray("stage")]
 script = ExtResource("1_db73o")
-field = NodePath("TestField")
 stage = NodePath("TestStage")
 
-[node name="TestField" parent="." unique_id=787950061 instance=ExtResource("2_3158n")]
+[node name="Entities" type="Node2D" parent="." unique_id=1706722551]
+
+[node name="TestHero" parent="Entities" unique_id=1126827627 instance=ExtResource("2_k8g1k")]
+position = Vector2(452, 414)
+
+[node name="DebugSlime" parent="Entities" unique_id=28527835 instance=ExtResource("3_x4x4f")]
+position = Vector2(638, 424)
+
+[node name="SpookyBodyFromOuterSpace" type="RigidBody2D" parent="Entities" unique_id=2066928822]
+position = Vector2(539, 417)
+mass = 5.0
+physics_material_override = SubResource("PhysicsMaterial_x4x4f")
+gravity_scale = 0.0
+inertia = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/SpookyBodyFromOuterSpace" unique_id=267953194]
+shape = SubResource("RectangleShape2D_vu3ll")
+
+[node name="Sprite2D" type="Sprite2D" parent="Entities/SpookyBodyFromOuterSpace" unique_id=1605860198]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_db73o")
+
+[node name="TestTileMap" parent="." unique_id=1258981773 instance=ExtResource("2_x4x4f")]
 
 [node name="TestStage" parent="." unique_id=1586836765 instance=ExtResource("3_ub4j8")]
+position = Vector2(512, 448)
 
-[node name="Controllers" type="Node2D" parent="." unique_id=1746643913]
+[node name="CameraCtrl" type="Camera2D" parent="." unique_id=541611641 node_paths=PackedStringArray("focusTarget")]
+position = Vector2(1034, 212)
+script = ExtResource("6_l7ek2")
+focusTarget = NodePath("../Entities/TestHero")
+metadata/_custom_type_script = "uid://bm1c250d30gwc"
 
-[connection signal="begin_battle" from="TestField" to="." method="_on_begin_battle"]
-[connection signal="begin_battle" from="TestField" to="TestStage" method="_on_field_begin_battle"]
 [connection signal="resovle_battle" from="TestStage" to="." method="_on_resovle_battle"]
-[connection signal="resovle_battle" from="TestStage" to="TestField" method="_on_stage_resovle_battle"]

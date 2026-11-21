@@ -55,7 +55,6 @@ func _set_up_battle(caller: FieldChar, subject: FieldChar) -> void:
 		player_team.append(caller_schar)
 		enemy_team.append(subject_schar)
 	
-	
 	begin_battle.emit(player_team, enemy_team)
 	pass
 
@@ -65,7 +64,3 @@ func _connect_fchar_signals() -> void:
 		var fchar = ent as FieldChar
 		fchar.request_battle.connect(_set_up_battle)
 	pass
-
-
-func _on_stage_resovle_battle() -> void:
-	pass # Replace with function body.
