@@ -35,8 +35,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	
-	
 	if (Input.is_physical_key_pressed(Key.KEY_P)):
 		print("health in data ", data.char_name, " : ", data.health)
 		pass
@@ -58,7 +56,9 @@ func _physics_process(_delta: float) -> void:
 		print("%s wants to cancel something" % name)
 	pass
 
-
+func get_party() -> Array[StageChar]:
+	
+	return [create_stagerep()]
 
 func _sig_begin_battle(subject: FieldChar) -> void:
 	if !subject:
@@ -66,8 +66,7 @@ func _sig_begin_battle(subject: FieldChar) -> void:
 		return
 		
 	print("%s begin_battle with %s without a starting action" % [self.name, subject.name])
-	
-	Global.combatService.requestBattle(self, subject)
+	Global.combatService.requestCombat(self, subject)
 	request_battle.emit(self, subject)
 	pass
 	

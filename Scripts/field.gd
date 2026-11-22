@@ -64,7 +64,3 @@ func _connect_fchar_signals() -> void:
 		var fchar = ent as FieldChar
 		fchar.request_battle.connect(_set_up_battle)
 	pass
-
-
-func _on_stage_resovle_battle() -> void:
-	pass # Replace with function body.

@@ -1,6 +1,9 @@
 class_name CharDataServer
 extends Node
 
+## This class *can* (im not sure if it works perfectly) be the root for our Character Node.
+## 
+
 # Incase of *something* i geuss
 class MetaCharData:
 	var data : CharData
@@ -48,5 +51,8 @@ func request(data: CharDataRes, clientName: String, clientNode: Node) -> CharDat
 	
 func release(clientName: String, clientNode: Node) -> void:
 	if clientLookup.has(clientName):
-		clientLookup[clientName].users.erase(clientNode)
+		var users = clientLookup[clientName].users
+		users.erase(clientNode)
+		
+		print("Released user: Client Node: ", clientNode.name, "Client Name:", clientName)
 	pass

@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 	
 func set_primary(enabled: bool) -> void:
 	visible = enabled
-	camera.enabled = enabled
+#	camera.enabled = enabled
 	if enabled:
 		process_mode = Node.PROCESS_MODE_INHERIT
 	else:
