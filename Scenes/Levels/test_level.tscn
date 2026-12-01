@@ -46,7 +46,6 @@ texture = ExtResource("4_db73o")
 position = Vector2(512, 448)
 
 [node name="CameraCtrl" type="Camera2D" parent="." unique_id=541611641 node_paths=PackedStringArray("focusTarget")]
-position = Vector2(1034, 212)
 script = ExtResource("6_l7ek2")
 focusTarget = NodePath("../Entities/TestHero")
 metadata/_custom_type_script = "uid://bm1c250d30gwc"
