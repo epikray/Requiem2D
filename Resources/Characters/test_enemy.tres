@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CharDataRes" format=3 uid="uid://drqwkocufocyh"]
 
-[ext_resource type="Script" uid="uid://khk77soxlo2w" path="res://Scripts/Objects/Actions/action.gd" id="1_sxgvh"]
+[ext_resource type="Script" uid="uid://khk77soxlo2w" path="res://Scripts/Objects/Actions/action_exec.gd" id="1_sxgvh"]
 [ext_resource type="Script" uid="uid://c74rx366esm2m" path="res://Scripts/Util/char_data_res.gd" id="2_at4dw"]
 
 [resource]

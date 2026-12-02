@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6t6mh37xttma"]
 
 [ext_resource type="Script" uid="uid://b0jjcond6yc8s" path="res://Scripts/abl_slash.gd" id="1_n63yk"]
-[ext_resource type="Script" uid="uid://cnwngllt4i3f3" path="res://Scripts/action_fx.gd" id="2_kopeu"]
+[ext_resource type="Script" uid="uid://cnwngllt4i3f3" path="res://Scripts/Objects/Actions/action_fx.gd" id="2_kopeu"]
 [ext_resource type="Script" uid="uid://deh3ew2scbhbw" path="res://Scripts/vfx_block.gd" id="3_4hu2p"]
 [ext_resource type="Texture2D" uid="uid://crkocdie1w1ls" path="res://Assets/Spirtes_extras/test_sword.png" id="4_ji0ve"]
 [ext_resource type="Texture2D" uid="uid://dyyt0nql7hrwt" path="res://Assets/Kenny_Particles/kenney_particle_pack/trace_07_64.png" id="5_iu2ca"]
@@ -30,9 +30,8 @@ point_count = 3
 script = ExtResource("1_n63yk")
 action_fx = NodePath("Slash FX")
 
-[node name="Slash FX" type="Node2D" parent="." unique_id=2147396503 node_paths=PackedStringArray("actionFXs")]
+[node name="Slash FX" type="Node2D" parent="." unique_id=2147396503]
 script = ExtResource("2_kopeu")
-actionFXs = [NodePath("VFXParent")]
 
 [node name="VFXParent" type="Node2D" parent="Slash FX" unique_id=2019596125 node_paths=PackedStringArray("vfx", "path")]
 script = ExtResource("3_4hu2p")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://boy4el87re8qr"]
 
 [ext_resource type="Script" uid="uid://et78t3r1hbai" path="res://Scripts/abl_beam.gd" id="1_88152"]
-[ext_resource type="Script" uid="uid://cnwngllt4i3f3" path="res://Scripts/action_fx.gd" id="2_klki1"]
+[ext_resource type="Script" uid="uid://cnwngllt4i3f3" path="res://Scripts/Objects/Actions/action_fx.gd" id="2_klki1"]
 [ext_resource type="Script" uid="uid://deh3ew2scbhbw" path="res://Scripts/vfx_block.gd" id="3_cqah4"]
 [ext_resource type="Texture2D" uid="uid://cmmflb7yuwguy" path="res://Assets/Spritesheet_fx/Effect and FX Pixel All Free/Free/Part 3/135.png" id="4_6vqfc"]
 

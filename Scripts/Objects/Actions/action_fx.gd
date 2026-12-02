@@ -1,9 +1,7 @@
 class_name ActionFX
 extends Node2D
 
-@export var windUpFXs : Array[FXBlock]
 @export var actionFXs : Array[FXBlock]
-@export var coolDownFXs : Array[FXBlock]
 
 @export var target : Node2D
 
@@ -19,21 +17,14 @@ var nonDoneBlocks : Array[FXBlock]
 # when this has finished stopping all non-done actions.
 signal done
 
-signal doHit 
-signal doEffect
-signal stopEffect
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:	
-	for block in windUpFXs:
+	for block in actionFXs:
 		block.done.connect(_regDone)
 	pass # Replace with function body.
 
-func start() -> void:
-	if(_startBlocks(windUpFXs)):
-		pass
-	if(_startBlocks(actionFXs)):
-		pass
+func play() -> void:
+	_startBlocks(actionFXs)
 	pass
 	
 func queueCancel() -> void:
@@ -59,7 +50,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_vfx_parent_do_hit() -> void:
-	doHit.emit()
+	# TODO: Play a hit vfx
 	pass # Replace with function body.
 
 func _regDone(block: FXBlock):
