@@ -16,9 +16,7 @@ func execute(user : StageChar) -> void:
 	pass
 
 func _play() -> void:
-	action_fx.start()
 	pass
 
 func _stop() -> void:
-	action_fx.queueCancel()
 	pass

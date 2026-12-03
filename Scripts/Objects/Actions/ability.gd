@@ -12,8 +12,6 @@ var cState : state
 @export var cooldownExec : Node
 @export var cooldownFX : ActionFX
 
-# Can be not set, than execute is instantly used.
-@export var action_fx : ActionFX
 
 @export var proper_name : String
 @export var icon : Texture2D
@@ -40,7 +38,7 @@ func _changeState(newState: state) -> void:
 			start_itime = Time.get_ticks_msec()
 			cState = newState
 			if (warmupExec):
-				warmupExec.execute()
+				warmupExec.init()
 				if (warmupFX):
 					warmupFX.play()
 			else: 
@@ -48,8 +46,11 @@ func _changeState(newState: state) -> void:
 			pass
 		state.ACTION:
 			cState = newState
+			if (warmupExec):
+				warmupExec.resolve()
+			
 			if (activeExec):
-				activeExec.execute()
+				activeExec.init()
 				if (activeFX):
 					activeFX.play()
 			else: 
@@ -57,14 +58,18 @@ func _changeState(newState: state) -> void:
 			pass	
 		state.COOLDOWN:
 			cState = newState 
+			if (activeExec):
+				activeExec.resolve()
+			
 			if (cooldownExec):
-				cooldownExec.execute()
+				cooldownExec.init()
 				if (cooldownFX):
 					cooldownFX.play()
 			else: 
 				_changeState(state.RESET)
 			pass
 		state.RESET:
+			# resolve what ever is active
 			_stop()
 			cState = newState
 			pass
@@ -94,13 +99,13 @@ func _process(delta: float) -> void:
 	pass
 	
 func _play() -> void:
-	if (action_fx) :
-		action_fx.start()
+	#if (action_fx) :
+		#action_fx.start()
 	pass
 
 func _stop() -> void:
-	if (action_fx) :
-		action_fx.queueCancel()
+	#if (action_fx) :
+		#action_fx.queueCancel()
 	pass
 
 func execute(user: StageChar) -> void:
