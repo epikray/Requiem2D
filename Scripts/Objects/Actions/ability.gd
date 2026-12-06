@@ -1,6 +1,10 @@
 extends Node2D
 class_name Ability
 
+class Context:
+	var user : StageChar
+	var target : StageChar
+
 enum state{INACTIVE, WINDUP, ACTION, COOLDOWN, RESET}
 var cState : state
 
@@ -12,13 +16,11 @@ var cState : state
 @export var cooldownExec : Node
 @export var cooldownFX : ActionFX
 
-
 @export var proper_name : String
 @export var icon : Texture2D
 
-var active : bool
-var start_itime : int
-var rem_ftime : float
+# All info in the context should be references, as their state undoubtably change during the abilitys exec
+var currentContext : Context
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,46 +34,52 @@ func _changeState(newState: state) -> void:
 		
 	match (newState):
 		state.INACTIVE:
+			print(name, " switch to INACTIVE")
 			cState = newState
 			pass
 		state.WINDUP:
-			start_itime = Time.get_ticks_msec()
+			print(name, " switch to WINDUP")
 			cState = newState
 			if (warmupExec):
-				warmupExec.init()
+				warmupExec.init(currentContext)
 				if (warmupFX):
 					warmupFX.play()
 			else: 
 				_changeState(state.ACTION)
 			pass
 		state.ACTION:
+			print(name, " switch to ACTION")
 			cState = newState
 			if (warmupExec):
 				warmupExec.resolve()
 			
 			if (activeExec):
-				activeExec.init()
+				activeExec.init(currentContext)
 				if (activeFX):
 					activeFX.play()
 			else: 
 				_changeState(state.COOLDOWN)
 			pass	
 		state.COOLDOWN:
+			print(name, " switch to COOLDOWN")
 			cState = newState 
 			if (activeExec):
 				activeExec.resolve()
 			
 			if (cooldownExec):
-				cooldownExec.init()
+				cooldownExec.init(currentContext)
 				if (cooldownFX):
 					cooldownFX.play()
 			else: 
 				_changeState(state.RESET)
 			pass
 		state.RESET:
+			print(name, " switch to RESET")
 			# resolve what ever is active
-			_stop()
 			cState = newState
+			if (cooldownExec):
+				cooldownExec.resolve()
+			currentContext = null
 			pass
 	pass
 
@@ -83,15 +91,15 @@ func _process(delta: float) -> void:
 			pass
 		state.WINDUP :
 			if (warmupExec):
-				warmupExec.active(delta)
+				warmupExec.execute(delta)
 			pass
 		state.ACTION :
 			if (activeExec):
-				warmupExec.active(delta)
+				activeExec.execute(delta)
 			pass
 		state.COOLDOWN :
 			if (cooldownExec):
-				cooldownExec.active(delta)
+				cooldownExec.execute(delta)
 			pass	
 		state.RESET : 
 			_changeState(state.INACTIVE)
@@ -99,19 +107,16 @@ func _process(delta: float) -> void:
 	pass
 	
 func _play() -> void:
-	#if (action_fx) :
-		#action_fx.start()
 	pass
 
 func _stop() -> void:
-	#if (action_fx) :
-		#action_fx.queueCancel()
 	pass
 
-func execute(user: StageChar) -> void:
+func execute(context: Context) -> void:
+	currentContext = context
 	_changeState(state.WINDUP)
 	pass
 
 func cancel() -> void:
-	active = false
+	_changeState(state.RESET)
 	pass

@@ -5,8 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://dna2jwdloirmm" path="res://Assets/Spirtes_extras/icon_slash_atlas.tres" id="2_ji0ve"]
 [ext_resource type="Script" uid="uid://cnwngllt4i3f3" path="res://Scripts/Objects/Actions/action_fx.gd" id="2_kopeu"]
 [ext_resource type="Script" uid="uid://deh3ew2scbhbw" path="res://Scripts/vfx_block.gd" id="3_4hu2p"]
+[ext_resource type="Script" uid="uid://ci5xbipxg221q" path="res://Scripts/Objects/Effects/simple_impact_af.gd" id="4_iu2ca"]
 [ext_resource type="Texture2D" uid="uid://crkocdie1w1ls" path="res://Assets/Spirtes_extras/test_sword.png" id="4_ji0ve"]
 [ext_resource type="Texture2D" uid="uid://dyyt0nql7hrwt" path="res://Assets/Kenny_Particles/kenney_particle_pack/trace_07_64.png" id="5_iu2ca"]
+
+[sub_resource type="Resource" id="Resource_4hu2p"]
+script = ExtResource("4_iu2ca")
+damage = 10.0
+metadata/_custom_type_script = "uid://ci5xbipxg221q"
 
 [sub_resource type="Curve" id="Curve_tdij5"]
 _data = [Vector2(0.0038167983, 0.2474227), 0.0, 0.0, 0, 0, Vector2(0.3129771, 0), 0.0, 0.0, 0, 0, Vector2(0.6984733, 1), 0.032939594, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -37,6 +43,7 @@ icon = ExtResource("2_ji0ve")
 
 [node name="ActionExec" type="Node2D" parent="." unique_id=330372586]
 script = ExtResource("2_4hu2p")
+resolveEffect = SubResource("Resource_4hu2p")
 metadata/_custom_type_script = "uid://khk77soxlo2w"
 
 [node name="Slash FX" type="Node2D" parent="." unique_id=2147396503 node_paths=PackedStringArray("actionFXs")]

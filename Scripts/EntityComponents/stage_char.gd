@@ -68,7 +68,10 @@ func _handleCommand_DefaultAction(num: int) -> void:
 	
 	if (data.def_actions.has(num)):
 		## TODO: BUG HERE! Leaving and returning to a fight turns this into a freed ref.
-		data.def_actions[num].execute(self)
+		var context : Ability.Context = Ability.Context.new()
+		context.user = self
+		context.target = sel_target
+		data.def_actions[num].execute(context)
 		print(name, " Doing default ability ", num)
 	else :
 		print(name, " tried doing null ability ", num)	

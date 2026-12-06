@@ -10,9 +10,9 @@ func _process(delta: float) -> void:
 	pass
 	
 # Execute can also be delegated by any object that has execute Method
-func execute(user : StageChar) -> void:
+func execute(context: AbilityContext) -> void:
 	_play()
-	print(user.name, " executing ability Slash on ", user.sel_target.name);
+	print(context.user.name, " executing ability Slash on ", context.target.name);
 	pass
 
 func _play() -> void:
