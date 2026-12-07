@@ -67,7 +67,8 @@ func _sig_begin_battle(subject: FieldChar) -> void:
 		
 	print("%s begin_battle with %s without a starting action" % [self.name, subject.name])
 	Global.combatService.requestCombat(self, subject)
-	request_battle.emit(self, subject)
+	# Ideally we shouldn't need to call the below
+	#request_battle.emit(self, subject)
 	pass
 	
 func _sig_begin_battle_first_action(subject: FieldChar) -> void:

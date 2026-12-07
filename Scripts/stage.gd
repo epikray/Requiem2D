@@ -7,17 +7,20 @@ extends Node2D
 # TODO: Future entity controller or something
 @export var entities : Node2D
 @export var camera : CameraCtrl
-
 @export var selMark : SelectionMarker
 
-var Enemies : Array[StageChar]
-var Playables : Array[StageChar]
+var combatInstance : CombatService.CombatInstance
+
+# TEMP
+var debugLabel : Label
 
 signal resovle_battle
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# TODO: Very Temp hard reference to combatUI
+	debugLabel = get_child(2)
+	if debugLabel.name != "DB_label":
+		printerr("Did not find expected node 'DB_label, found ", debugLabel)
 	Global.hud.combatHUD.stage = self
 	pass # Replace with function body.
 
@@ -35,42 +38,35 @@ func set_primary(enabled: bool) -> void:
 	pass
 
 # Entry point from outside
+func start_battle(ci : CombatService.CombatInstance) -> void:
+	combatInstance = ci
+	pass
+	
+func resolve_battle(ci : CombatService.CombatInstance, res : CombatService.Resolution) -> void:
+	debugLabel.text = CombatService.Resolution.keys()[res]
+	debugLabel.visible = true
+	pass
+
 func _on_field_begin_battle(player_team: Array[StageChar], enemy_team: Array[StageChar]) -> void:
 	for player_char in player_team:
 		entities.add_child(player_char)
-		Playables.append(player_char)
+		player_char.my_team = player_team
+		player_char.enemy_team = enemy_team
 		player_char.position.x -= 10
 	
 	for enemy_char in enemy_team:
 		entities.add_child(enemy_char)
-		Enemies.append(enemy_char)
+		enemy_char.my_team = enemy_team
+		enemy_char.enemy_team = player_team
 		enemy_char.position.x += 10
 	
-	for player_char in Playables:
-		player_char.request_resolve_battle.connect(_resolve_battle_flee)
-		player_char.my_team = Playables
-		player_char.enemy_team = Enemies
-	
-	for enemy_char in Enemies:
-		enemy_char.request_resolve_battle.connect(_resolve_battle_flee)
-		enemy_char.my_team = Enemies
-		enemy_char.enemy_team = Playables
-	
-	Global.hud.state.players = Playables # Del for CombatService.request 
-	Global.hud.state.enemies = Enemies # Del for CombatService.request
 	pass # Replace with function body.
 	
+
+	
 func _resolve_battle_flee() -> void:
+	#Global.combatService.
 	resovle_battle.emit()
-	
-	for enemy in Enemies:
-		enemy.queue_free()
-	Enemies.clear()
-		
-	for playable in Playables:
-		playable.queue_free()
-	Playables.clear()
-	
 	pass
 	
 func _connect_schar_signals(schar: StageChar) -> void:

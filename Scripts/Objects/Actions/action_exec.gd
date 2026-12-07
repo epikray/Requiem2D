@@ -6,6 +6,8 @@ extends Node2D
 @export var executeEffect : Resource
 @export var resolveEffect : Resource
 
+signal done
+
 var currContext : Ability.Context
 var durrLeft : float
 
@@ -13,8 +15,10 @@ func _ready() -> void:
 	pass
 	
 func _process(delta: float) -> void:
-	if (!currContext) : pass
+	if (!currContext) : return
 	durrLeft -= delta
+	if (durrLeft < 0) :
+		done.emit()
 	
 	pass
 	

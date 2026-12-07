@@ -43,6 +43,7 @@ icon = ExtResource("2_ji0ve")
 
 [node name="ActionExec" type="Node2D" parent="." unique_id=330372586]
 script = ExtResource("2_4hu2p")
+duration = 1.0
 resolveEffect = SubResource("Resource_4hu2p")
 metadata/_custom_type_script = "uid://khk77soxlo2w"
 

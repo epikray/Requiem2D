@@ -20,7 +20,7 @@ func _create_chardata() -> CharData :
 	for ablKey in def_actions:
 		var maybe_ability = def_actions[ablKey].instantiate()
 		if maybe_ability is Ability:
-			data.def_actions[ablKey] = maybe_ability
+			data._def_actions[ablKey] = maybe_ability
 		else:
 			printerr("CharData holds a scene assumed to be an Ability, it was not.")
 		pass

@@ -10,15 +10,19 @@ extends Node
 ## 1. Instanciate Character nodes
 ## 2. Transition animations between field and stage.
 
+enum Resolution {FLEE, VICTORY, DEFEAT}
+enum Phase {}
+
 class CombatInstance:
-	enum PHASE {}
 	var caller : FieldChar
 	var subject : FieldChar
 	var players : Array[StageChar]
 	var enemies : Array[StageChar]
-	var phase : PHASE
+	var phase : Phase
 
 signal newCombatInstance(CombatInstance)
+
+signal combatResolve(CombatInstance, Resolution)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,9 +45,17 @@ func requestCombat(caller: FieldChar, subject: FieldChar) -> void:
 		ci.enemies = caller.get_party()
 		ci.players = subject.get_party()
 		
+	for char in ci.players:
+		char.ci = ci
+		
+	for char in ci.ene:
+		char.ci = ci
+		
 	newCombatInstance.emit(ci)
 	# incase this can fail we should return bool 
 	pass
+	
+#func requestResolve(ci, )
 
 func placeInCombatInstance() -> void: 
 	pass

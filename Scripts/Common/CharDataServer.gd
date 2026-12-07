@@ -6,6 +6,9 @@ extends Node
 
 # Incase of *something* i geuss
 class MetaCharData:
+	# We have an issue where with this scheme we want the 'data' across users to be the same.
+	# But in the data are instances that need to be duplicated per node, our abilities can't be 'aperticular'.
+	# A user needs a way to request the abilities. And then use it's own copy of them.
 	var data : CharData
 	var users : Array[Node]
 

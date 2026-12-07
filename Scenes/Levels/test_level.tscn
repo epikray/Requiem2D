@@ -40,9 +40,10 @@ shape = SubResource("RectangleShape2D_vu3ll")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_db73o")
 
-[node name="TestTileMap" parent="." unique_id=1258981773 instance=ExtResource("2_x4x4f")]
+[node name="Terrain" parent="." unique_id=1258981773 instance=ExtResource("2_x4x4f")]
 
 [node name="TestStage" parent="." unique_id=1586836765 instance=ExtResource("3_ub4j8")]
+visible = false
 position = Vector2(512, 448)
 
 [node name="CameraCtrl" type="Camera2D" parent="." unique_id=541611641 node_paths=PackedStringArray("focusTarget")]

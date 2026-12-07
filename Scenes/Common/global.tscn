@@ -26,3 +26,5 @@ script = ExtResource("4_nb553")
 metadata/_custom_type_script = "uid://bjv73uxhru4w1"
 
 [node name="ScreenEffectService" parent="." unique_id=1588885799 instance=ExtResource("5_raghe")]
+top_level = true
+z_index = 100

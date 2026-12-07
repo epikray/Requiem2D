@@ -9,11 +9,11 @@ enum state{INACTIVE, WINDUP, ACTION, COOLDOWN, RESET}
 var cState : state
 
 # Can be not set, then it's not used
-@export var warmupExec : Node
+@export var warmupExec : ActionExec
 @export var warmupFX : ActionFX
-@export var activeExec : Node
+@export var activeExec : ActionExec
 @export var activeFX : ActionFX
-@export var cooldownExec : Node
+@export var cooldownExec : ActionExec
 @export var cooldownFX : ActionFX
 
 @export var proper_name : String
@@ -25,6 +25,10 @@ var currentContext : Context
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	cState = state.INACTIVE
+	if warmupExec : warmupExec.done.connect(_changeState.bind(state.ACTION))
+	if activeExec : activeExec.done.connect(_changeState.bind(state.COOLDOWN))
+	if cooldownExec : cooldownExec.done.connect(_changeState.bind(state.RESET))
+	
 	pass # Replace with function body.
 
 func _changeState(newState: state) -> void:
