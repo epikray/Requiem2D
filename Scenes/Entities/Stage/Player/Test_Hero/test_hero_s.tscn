@@ -6,12 +6,13 @@
 [ext_resource type="Script" uid="uid://c616inraeljtg" path="res://Scripts/EntityComponents/char_view.gd" id="2_yrxtc"]
 [ext_resource type="Script" uid="uid://bkwi0hp1niof8" path="res://Scripts/EntityComponents/schar_controller_p.gd" id="4_yrxtc"]
 
-[node name="TestHeroS" type="Node2D" unique_id=1365503991 node_paths=PackedStringArray("controller", "view") groups=["NPCStageChars", "StageChars"]]
+[node name="TestHeroS" type="Node2D" unique_id=1365503991 node_paths=PackedStringArray("controller", "view", "debugLabel") groups=["NPCStageChars", "StageChars"]]
 script = ExtResource("1_b5xxd")
 entityName = "test_hero_1"
 controller = NodePath("SCharController_P")
 view = NodePath("CharView")
 dataRes = ExtResource("2_jugl4")
+debugLabel = NodePath("DB_Label")
 
 [node name="SCharController_P" type="Node2D" parent="." unique_id=1678936040]
 script = ExtResource("4_yrxtc")
@@ -29,3 +30,18 @@ vframes = 8
 frame = 19
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CharView/Sprite2D" unique_id=1870223728]
+
+[node name="DB_Label" type="Label" parent="." unique_id=1856998722]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -86.0
+offset_top = -45.0
+offset_right = 86.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Text! Lots of TEEEEEXT"
+horizontal_alignment = 1

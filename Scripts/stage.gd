@@ -12,20 +12,23 @@ extends Node2D
 var combatInstance : CombatService.CombatInstance
 
 # TEMP
-var debugLabel : Label
+@export var debugLabel : Label
 
 signal resovle_battle
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	debugLabel = get_child(2)
-	if debugLabel.name != "DB_label":
-		printerr("Did not find expected node 'DB_label, found ", debugLabel)
 	Global.hud.combatHUD.stage = self
+	if(debugLabel): debugLabel.text = ""
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	pass
+	
+func _cleanup() -> void:
+	combatInstance = null
+	Global.combatService.combatResolve.disconnect(resolve_battle)
 	pass
 	
 func set_primary(enabled: bool) -> void:
@@ -39,12 +42,13 @@ func set_primary(enabled: bool) -> void:
 
 # Entry point from outside
 func start_battle(ci : CombatService.CombatInstance) -> void:
+	Global.combatService.combatResolve.connect(resolve_battle)
 	combatInstance = ci
+	_on_field_begin_battle(ci.players, ci.enemies)
 	pass
 	
 func resolve_battle(ci : CombatService.CombatInstance, res : CombatService.Resolution) -> void:
-	debugLabel.text = CombatService.Resolution.keys()[res]
-	debugLabel.visible = true
+	if(debugLabel): debugLabel.text = CombatService.Resolution.keys()[res]
 	pass
 
 func _on_field_begin_battle(player_team: Array[StageChar], enemy_team: Array[StageChar]) -> void:

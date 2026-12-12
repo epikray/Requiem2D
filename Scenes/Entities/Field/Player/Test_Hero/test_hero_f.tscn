@@ -285,7 +285,7 @@ _data = {
 &"walk_right_blink": SubResource("Animation_ceykb")
 }
 
-[node name="TestHero" type="CharacterBody2D" unique_id=1126827627 node_paths=PackedStringArray("controller", "view") groups=["FieldChars", "PCFieldChars"]]
+[node name="TestHero" type="CharacterBody2D" unique_id=1126827627 node_paths=PackedStringArray("controller", "view", "debugLabel") groups=["FieldChars", "PCFieldChars"]]
 collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_3165l")
@@ -294,6 +294,7 @@ controller = NodePath("CharController_Player")
 view = NodePath("CharView")
 dataRes = ExtResource("2_6s1ou")
 stageRep = ExtResource("3_o1dwq")
+debugLabel = NodePath("DB_Label")
 
 [node name="HeroCollisionShape" type="CollisionShape2D" parent="." unique_id=168338777]
 shape = SubResource("CircleShape2D_aq27v")
@@ -328,3 +329,18 @@ libraries/ = SubResource("AnimationLibrary_g48wa")
 
 [node name="DebugPlayerNode" type="Node" parent="." unique_id=1683264532]
 script = ExtResource("5_3165l")
+
+[node name="DB_Label" type="Label" parent="." unique_id=66806204]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -86.0
+offset_top = -45.0
+offset_right = 86.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Text! Lots of TEEEEEXT"
+horizontal_alignment = 1

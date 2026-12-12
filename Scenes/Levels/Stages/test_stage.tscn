@@ -8,10 +8,11 @@
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
-[node name="TestStage" type="Node2D" unique_id=1586836765 node_paths=PackedStringArray("terrain", "entities")]
+[node name="TestStage" type="Node2D" unique_id=1586836765 node_paths=PackedStringArray("terrain", "entities", "debugLabel")]
 script = ExtResource("1_rx61o")
 terrain = NodePath("Background")
 entities = NodePath("Entities")
+debugLabel = NodePath("DB_label")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1632606567]
 texture_filter = 1
@@ -27,7 +28,6 @@ position = Vector2(-67, 31)
 position = Vector2(67, 31)
 
 [node name="DB_label" type="Label" parent="." unique_id=991629336]
-visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 text = "TEXT"

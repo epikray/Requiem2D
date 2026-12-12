@@ -4,13 +4,18 @@ extends Node2D
 ## Level is the collection of entities, field terrain and stages.
 ## It's Levels job to orchestrate entities between Stage transtions and Level transitions.
 ##
+
+# Im acting as if we may need more than one stage but its probably not gonna happen
 @export var stage : Stage 
 
+# TODO: Level shouldn't need a direct dependence on Camera. Call camera lightly and refactor later
+@export var camera : CameraCtrl
 var player : CharacterBody2D
 var playerActiveInStage : bool = false 
 
 var entitesNode : Node2D
 var terrainNode : Node2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	entitesNode = get_child(0)
@@ -54,18 +59,20 @@ func _on_newCombatInstance(combatInstance: CombatService.CombatInstance) -> void
 	print("players:", combatInstance.players, "enemies: ", combatInstance.enemies)
 	Global.screenEffectService.curtainDown.call_deferred()
 	await Global.screenEffectService.curtainFullyDown
+	# TODO: Camera needs to know go to stage origin
+	camera.focusTarget = stage
 	
-	stage._on_field_begin_battle(combatInstance.players, combatInstance.enemies)
 	stage.start_battle(combatInstance)
+	Global.combatService.registerCombatInstance(combatInstance, stage)
 	Global.hud.setHUD(MainHud.HUD.combat)
 	enable_stage()
 	
 	Global.screenEffectService.curtainUp()
 	await Global.screenEffectService.curtainFullyUp
-	#Global.inject_dep_gui()
 	pass
 
 func _on_resovle_battle() -> void:
 	Global.hud.setHUD(MainHud.HUD.field)
+	
 	enable_field()
 	pass # Replace with function body.

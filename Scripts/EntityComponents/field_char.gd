@@ -12,6 +12,9 @@ var data: CharData
 ## TODO: this will be gathered from CharData
 @export var speed: float = 100
 
+# TEMP
+@export var debugLabel : Label
+
 signal request_battle(calller: FieldChar, subject: FieldChar)
 
 func create_stagerep() -> StageChar:
@@ -31,6 +34,11 @@ func _ready() -> void:
 	# TODO: Check that stageRep root is of type StageChar
 	var _srep_state = stageRep.get_state() # Do something with it
 	controller.try_battle.connect(_sig_begin_battle)
+	if (debugLabel): debugLabel.text = ""
+	
+	
+	
+	
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
