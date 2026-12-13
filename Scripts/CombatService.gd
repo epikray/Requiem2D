@@ -27,11 +27,17 @@ var activeStage : Stage
 
 signal newCombatInstance(CombatInstance)
 signal combatResolve(CombatInstance, Resolution)
+signal cleanupCombatInstance(CombatInstance, Stage)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
+# TODO: Make a state machine. State machine is such a good pattern.
+# 		Honestly I can see a different structure for this whole CombatInstance procedure.
+# 		Level requests/constructs a CombatInstance node under itself, it may have a stage,
+#		it may be combat on the field. But we have a good separation of Stage and Combat which I like.
+#		!Hold off for the moment! We still are not sure if 'multiple combats' are needed
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if (!activeCombatInstance): return
@@ -135,6 +141,10 @@ func registerCombatInstance(ci: CombatInstance, stage: Stage) -> void:
 	pass
 #func requestResolve(ci, )
 
+func finishResolve(ci: CombatInstance, stage: Stage) -> void:
+	cleanupCombatInstance.emit(ci, stage)
+	pass
+
 func requestFlee(char : StageChar, ci: CombatInstance) -> bool:
 	if(!activeCombatInstance) :
 		printerr(char.name, " requestFlee when no activeCombatInstance is set!")
@@ -148,13 +158,4 @@ func setDeath(char : StageChar, ci: CombatInstance, isDead : bool) -> void:
 		printerr(char.name, " setDeath when no activeCombatInstance is set!")
 	#activeCombatInstance
 	
-	pass
-
-func placeInCombatInstance() -> void: 
-	pass
-
-func prepareBattle() -> void:
-	pass
-	
-func beginBattle() -> void:
 	pass

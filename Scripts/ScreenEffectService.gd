@@ -1,6 +1,8 @@
 class_name ScreenEffectService
 extends ColorRect
 
+## TODO: This needs to be attached to a canvaslayer for it to follow the viewport
+
 var cur_cutoff : float
 var dir_cutoff : int = -1
 

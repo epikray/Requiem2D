@@ -27,7 +27,12 @@ func _ready() -> void:
 		printerr("Didn't find node 'Terrain' at idx 1, found: ", terrainNode.name)
 		return
 	Global.combatService.newCombatInstance.connect(_on_newCombatInstance)
+	Global.combatService.combatResolve.connect(_on_resovle_battle)
+	Global.combatService.cleanupCombatInstance.connect(_on_cleanupCombatInstance)
 	player = Global.get_player_field();
+	if (!player):
+		printerr("Could not find Player using Global.get_player_field()")
+	player = entitesNode.find_child("TestHero")
 	enable_field()
 	pass
 
@@ -57,22 +62,41 @@ func enable_stage() -> void:
 func _on_newCombatInstance(combatInstance: CombatService.CombatInstance) -> void:
 	print("NewCombatInstance")
 	print("players:", combatInstance.players, "enemies: ", combatInstance.enemies)
+	combatInstance.phase = CombatService.Phase.PREP
 	Global.screenEffectService.curtainDown.call_deferred()
 	await Global.screenEffectService.curtainFullyDown
 	# TODO: Camera needs to know go to stage origin
 	camera.focusTarget = stage
 	
-	stage.start_battle(combatInstance)
+	stage.init_battle(combatInstance)
 	Global.combatService.registerCombatInstance(combatInstance, stage)
 	Global.hud.setHUD(MainHud.HUD.combat)
 	enable_stage()
 	
 	Global.screenEffectService.curtainUp()
 	await Global.screenEffectService.curtainFullyUp
+	stage.start_battle(combatInstance)
 	pass
 
-func _on_resovle_battle() -> void:
-	Global.hud.setHUD(MainHud.HUD.field)
+func _on_resovle_battle(combatInstance: CombatService.CombatInstance, resolution: CombatService.Resolution) -> void:
+	## Handle game logic of resolving combat. 
+	print("Combat has resolved. ", CombatService.Resolution.keys()[resolution])
+	stage.resolve_battle(combatInstance, resolution)
 	
-	enable_field()
 	pass # Replace with function body.
+	
+func _on_cleanupCombatInstance(combatInstance: CombatService.CombatInstance, stage: Stage) -> void:
+	print("CleanupCombatInstance")
+	print("Stage: ", stage, " asked to cleanup: ")
+	Global.screenEffectService.curtainDown.call_deferred()
+	await Global.screenEffectService.curtainFullyDown
+	
+	stage.cleanup()
+	camera.focusTarget = player
+	Global.hud.setHUD(MainHud.HUD.field)
+	enable_field()
+	
+	Global.screenEffectService.curtainUp()
+	await Global.screenEffectService.curtainFullyUp
+	
+	pass

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://5qdupgye4nfr"]
+
+[ext_resource type="Script" uid="uid://bmgwb4mlnd7x8" path="res://Scripts/Testing/test_screenOverlay.gd" id="1_tl40c"]
+
+[node name="curtain_tester" type="Node2D" unique_id=1824167220]
+script = ExtResource("1_tl40c")

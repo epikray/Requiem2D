@@ -30,6 +30,7 @@ func _process(delta: float) -> void:
 
 # This is shit, a Player is whatever StageChar or FieldChar has a PCController
 # NOTE: Returns null if a Node name "TestHero" does not exist in global group FieldEntities
+## Shits not well implemented, dependent on fuckass group assignment. Don't use, *yet*.
 func get_player_field() -> Node2D:
 	if fplayer:
 		return fplayer
