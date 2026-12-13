@@ -21,6 +21,5 @@ combatHUD = NodePath("CombatUI")
 unique_name_in_owner = true
 
 [node name="CombatUI" parent="HUD" unique_id=74772315 instance=ExtResource("4_x6ack")]
-visible = false
 
 [connection signal="new_game_select" from="HUD/MainMenu" to="." method="_on_main_menu_new_game_select"]

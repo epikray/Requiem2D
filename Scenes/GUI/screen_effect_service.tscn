@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmepwn4p65ty1" path="res://Scripts/ScreenEffectService.gd" id="1_16kh7"]
 [ext_resource type="Shader" uid="uid://bw8ha2jr4ryh3" path="res://Scenes/GUI/screen_effect_service.gdshader" id="1_q7g7h"]
+[ext_resource type="Script" uid="uid://cppcj8bs1phv0" path="res://Scenes/GUI/fade_to_black.gd" id="3_khdr5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_khdr5"]
 shader = ExtResource("1_q7g7h")
@@ -43,15 +44,22 @@ _data = {
 &"curtain_up": SubResource("Animation_khdr5")
 }
 
-[node name="ScreenEffectService" type="ColorRect" unique_id=1588885799]
+[node name="ScreenEffectService" type="CanvasLayer" unique_id=1148876399 node_paths=PackedStringArray("fadeToBlack")]
+script = ExtResource("1_16kh7")
+fadeToBlack = NodePath("FadeToBlack")
+
+[node name="FadeToBlack" type="ColorRect" parent="." unique_id=1588885799]
 material = SubResource("ShaderMaterial_khdr5")
+custom_minimum_size = Vector2(100, 100)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 color = Color(0, 0, 0, 1)
-script = ExtResource("1_16kh7")
+script = ExtResource("3_khdr5")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711269747]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeToBlack" unique_id=1711269747]
 libraries/ = SubResource("AnimationLibrary_e4nu8")

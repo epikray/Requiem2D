@@ -7,14 +7,10 @@ extends Node2D
 # TODO: Future entity controller or something
 @export var entities : Node2D
 @export var camera : CameraCtrl
-@export var selMark : SelectionMarker
 
 var combatInstance : CombatService.CombatInstance
-
 # TEMP
 @export var debugLabel : Label
-
-signal resovle_battle
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -68,12 +64,3 @@ func resolve_battle(ci : CombatService.CombatInstance, res : CombatService.Resol
 	ci.phase = CombatService.Phase.RESOLVE
 	Global.combatService.finishResolve(ci, self)
 	pass
-	
-#func _resolve_battle_flee() -> void:
-	#Global.combatService.
-	#resovle_battle.emit()
-	#pass
-	
-#func _connect_schar_signals(schar: StageChar) -> void:
-	#schar.request_resolve_battle.connect(_resolve_battle_flee)
-	#pass

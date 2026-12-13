@@ -20,5 +20,5 @@ func whenDown() -> void:
 	
 func whenUp() -> void:
 	print("Curtain is up")
-	Global.screenEffectService.curtainDown()
+	#Global.screenEffectService.curtainDown()
 	pass
